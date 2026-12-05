@@ -1,0 +1,9 @@
+# Example Caddy site for splitpro-mcp. Adjust the hostname, the allowed source ranges
+# and the upstream. Only private networks are let through; everything else gets 403.
+splitpro-mcp.example.lan {
+	@outside not remote_ip private_ranges 100.64.0.0/10
+	respond @outside 403
+	reverse_proxy 127.0.0.1:3002 {
+		flush_interval -1
+	}
+}

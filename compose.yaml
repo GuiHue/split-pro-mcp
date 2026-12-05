@@ -1,0 +1,27 @@
+# Run next to SplitPro. Secrets live in .env (chmod 600), never in git.
+name: splitpro-mcp
+services:
+  splitpro-mcp:
+    build: .
+    image: splitpro-mcp:local
+    container_name: splitpro-mcp
+    restart: unless-stopped
+    env_file: .env
+    # Publish only on a private address (default: localhost). Put a TLS reverse proxy in front.
+    ports:
+      - "${MCP_BIND:-127.0.0.1}:${MCP_HOST_PORT:-3002}:3002"
+    networks: [splitpro]
+    read_only: true
+    tmpfs: [/tmp]
+    # Audit log of every write (the undo path for edits). Must be writable by uid 10001.
+    volumes:
+      - ./data:/data
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 256m
+
+networks:
+  # The docker network SplitPro runs on, so this server can reach it as http://splitpro:3000.
+  splitpro:
+    external: true
+    name: ${SPLITPRO_NETWORK:-splitpro_default}
