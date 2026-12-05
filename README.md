@@ -1,4 +1,4 @@
-# splitpro-mcp
+# split-pro-mcp
 
 An [MCP](https://modelcontextprotocol.io) server for [SplitPro](https://github.com/oss-apps/split-pro), the self-hosted expense-splitting app. It lets AI assistants (Claude, chat bots, agent frameworks) read balances and expenses, and add or change expenses. Every write needs an explicit preview and confirm step.
 
